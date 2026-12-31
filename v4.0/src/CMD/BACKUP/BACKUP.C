@@ -338,10 +338,10 @@ char	*argv[];						      /*;AN000;4*/
 
 		/* Copy command line parameters to local area */
 	cmd_line[0] = NUL;					      /*;AN000;4*/
-	for (x=1; x<=argc; x++) 				      /*;AN000;4*/
+	for (x=1; x<argc; x++) 				      /*;AN000;4*/
 	{							      /*;AN000;4*/
 	 strcat(cmd_line,argv[x]);				      /*;AN000;4*/
-	 if (x != argc) strcat(cmd_line," ");                         /*;AN000;4*/
+	 strcat(cmd_line," ");                                      /*;AN000;4*/
 	}							      /*;AN000;4*/
 
 	strcat(cmd_line,"\r");  /*;AN004;*/

@@ -247,7 +247,8 @@ flagType fDebug = FALSE;
 struct lineType *buffer1,
                 *buffer2;
 
-byte line[MAXARG];             /* single line buffer                */
+byte line[256];                /* message buffer: up to 127 characters
+                                  of file names, plus the message   */
 
 byte *extBin[] = { ".EXE", ".OBJ", ".LIB",
                             ".COM", ".BIN", ".SYS", NULL };
@@ -263,7 +264,8 @@ byte *v[];
         int     fileargs;
         char    *strpbrk(),
                 *slash;
-        char    n[2][80];
+        char    n[2][128];              /* a command tail holds at most 127  */
+                                        /* characters, so any name fits      */
         char    temp;
 
 
@@ -294,6 +296,9 @@ byte *v[];
 **/
                 if (*v[i] != '/')
                 {
+                        if (fileargs == 2)      /* n[] is full: too many files */
+                                usage (NULL, 1);
+
                         slash= strpbrk( v[i],"/" );
 
                         if ( slash )

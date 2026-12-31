@@ -1,0 +1,17 @@
+# The MS-DOS 4.0 build tools (NOSRVBLD, BUILDIDX, ...) need CRLF line endings:
+# message lookups in MESSAGES/USA-MS.MSG use byte offsets computed on CRLF text.
+# "auto" leaves files that Git detects as binary untouched.
+v4.0/src/** text=auto eol=crlf
+
+# Never convert binaries, whatever their contents look like.
+v4.0/src/**/*.EXE -text
+v4.0/src/**/*.COM -text
+v4.0/src/**/*.LIB -text
+v4.0/src/**/*.OBJ -text
+v4.0/src/**/*.OB  -text
+v4.0/src/**/*.SYS -text
+v4.0/src/**/*.CPI -text
+v4.0/src/**/*.MEU -text
+
+# Despite its extension, this one is a MASM source file.
+v4.0/src/CMD/APPEND/SYSMAC.LIB text eol=crlf

@@ -15,12 +15,12 @@ SUBTTL	SELECT2.asm						;AN000;
 ;
 ;		  Panel flow is defined in the following files:
 ;
-;		      О©╫ SELECT1.ASM
-;		      О©╫ SELECT2.ASM
-;		      О©╫ SELECT3.ASM
-;		      О©╫ SELECT4.ASM
-;		      О©╫ SELECT5.ASM
-;		      О©╫ SELECT6.ASM
+;		      Ч SELECT1.ASM
+;		      Ч SELECT2.ASM
+;		      Ч SELECT3.ASM
+;		      Ч SELECT4.ASM
+;		      Ч SELECT5.ASM
+;		      Ч SELECT6.ASM
 ;
 ;
 ;  Module contains code for :
@@ -72,10 +72,10 @@ SELECT	SEGMENT PARA PUBLIC 'SELECT'                            ;AN000;
 	EXTRN	GET_OVERLAY:NEAR				;AN000;DT
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-;  О©╫WORKSPACE_SCREEN			О©╫
-;  О©╫					О©╫
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+;  здддддддддддддддддддддддддддддддддддд©
+;  ЁWORKSPACE_SCREEN			Ё
+;  Ё					Ё
+;  юдддддддддддддддддддддддддддддддддддды
 ;
 ;  The User Function and Memory Workspace Needs Screen is always presented.
 ;  The screen allows the user to define the memory requirements for
@@ -86,42 +86,42 @@ SELECT	SEGMENT PARA PUBLIC 'SELECT'                            ;AN000;
 ;  All values are re-initialized the second time round only if the new option
 ;  is different from the previously selected option.
 ;
-; О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-; О©╫		 О©╫  I_WORKSPACE=1 О©╫  I_WORKSPACE=2 О©╫  I_WORKSPACE=3 О©╫
-; О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д╢
-; О©╫ P_BREAK	 О©╫  'ON'          О©╫  'ON'          О©╫  'ON'          О©╫
-; О©╫ P_BUFFERS	 О©╫  ' '           О©╫  '20'          О©╫  '50,4'        О©╫
-; О©╫ P_CPSW	 О©╫  'OFF'         О©╫  'OFF'         О©╫  'OFF'         О©╫
-; О©╫ F_CPSW	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_FCBS	 О©╫  ' '           О©╫  ' '           О©╫  '20,8'        О©╫
-; О©╫ P_FILES	 О©╫  '8'           О©╫  '20'          О©╫  '20'          О©╫
-; О©╫ P_LASTDRIVE  О©╫  'E'           О©╫  'E'           О©╫  'E'           О©╫
-; О©╫ P_STACKS	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ P_VERIFY	 О©╫  'OFF'         О©╫  'OFF'         О©╫  'OFF'         О©╫
-; О©╫ P_PROMPT	 О©╫  '$P$G'        О©╫  '$P$G'        О©╫  '$P$G'        О©╫
-; О©╫ F_PROMPT	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_PATH	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ F_PATH	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_APPEND	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ F_APPEND	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_ANSI	 О©╫  ' '           О©╫  ' '           О©╫  '/X'          О©╫
-; О©╫ F_ANSI	 О©╫  no		  О©╫  yes	   О©╫  yes	    О©╫
-; О©╫ P_FASTOPEN	 О©╫  ' '           О©╫  'C:=(50,25)'  О©╫  'C:=(100,200)'О©╫
-; О©╫ F_FASTOPEN	 О©╫  no		  О©╫  yes	   О©╫  yes	    О©╫
-; О©╫ F_GRAFTABL	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_GRAPHICS	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ F_GRAPHICS	 О©╫  no		  О©╫  yes	   О©╫  yes	    О©╫
-; О©╫ P_SHARE	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ F_SHARE	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_SHELL	 О©╫  '/R'          О©╫  '/R'          О©╫  '/R'          О©╫
-; О©╫ F_SHELL	 О©╫  yes 	  О©╫  yes	   О©╫  yes	    О©╫
-; О©╫ P_VDISK	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ F_VDISK	 О©╫  no		  О©╫  no 	   О©╫  no	    О©╫
-; О©╫ P_XMAEM	 О©╫  ' '           О©╫  ' '           О©╫  ' '           О©╫
-; О©╫ DOS_LOC	 О©╫  'DOS'         О©╫  'DOS'         О©╫  'DOS'         О©╫
-; О©╫ F_XMA	 О©╫  yes 	  О©╫  yes	   О©╫  yes	    О©╫
-; О©╫ P_XMA2EMS	 О©╫  'FRAME=D000 P254=C800 P255=CC00' for all optionsО©╫
-; О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+; зддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддд©
+; Ё		 Ё  I_WORKSPACE=1 Ё  I_WORKSPACE=2 Ё  I_WORKSPACE=3 Ё
+; цддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддд╢
+; Ё P_BREAK	 Ё  'ON'          Ё  'ON'          Ё  'ON'          Ё
+; Ё P_BUFFERS	 Ё  ' '           Ё  '20'          Ё  '50,4'        Ё
+; Ё P_CPSW	 Ё  'OFF'         Ё  'OFF'         Ё  'OFF'         Ё
+; Ё F_CPSW	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_FCBS	 Ё  ' '           Ё  ' '           Ё  '20,8'        Ё
+; Ё P_FILES	 Ё  '8'           Ё  '20'          Ё  '20'          Ё
+; Ё P_LASTDRIVE  Ё  'E'           Ё  'E'           Ё  'E'           Ё
+; Ё P_STACKS	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё P_VERIFY	 Ё  'OFF'         Ё  'OFF'         Ё  'OFF'         Ё
+; Ё P_PROMPT	 Ё  '$P$G'        Ё  '$P$G'        Ё  '$P$G'        Ё
+; Ё F_PROMPT	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_PATH	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё F_PATH	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_APPEND	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё F_APPEND	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_ANSI	 Ё  ' '           Ё  ' '           Ё  '/X'          Ё
+; Ё F_ANSI	 Ё  no		  Ё  yes	   Ё  yes	    Ё
+; Ё P_FASTOPEN	 Ё  ' '           Ё  'C:=(50,25)'  Ё  'C:=(100,200)'Ё
+; Ё F_FASTOPEN	 Ё  no		  Ё  yes	   Ё  yes	    Ё
+; Ё F_GRAFTABL	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_GRAPHICS	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё F_GRAPHICS	 Ё  no		  Ё  yes	   Ё  yes	    Ё
+; Ё P_SHARE	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё F_SHARE	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_SHELL	 Ё  '/R'          Ё  '/R'          Ё  '/R'          Ё
+; Ё F_SHELL	 Ё  yes 	  Ё  yes	   Ё  yes	    Ё
+; Ё P_VDISK	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё F_VDISK	 Ё  no		  Ё  no 	   Ё  no	    Ё
+; Ё P_XMAEM	 Ё  ' '           Ё  ' '           Ё  ' '           Ё
+; Ё DOS_LOC	 Ё  'DOS'         Ё  'DOS'         Ё  'DOS'         Ё
+; Ё F_XMA	 Ё  yes 	  Ё  yes	   Ё  yes	    Ё
+; Ё P_XMA2EMS	 Ё  'FRAME=D000 P254=C800 P255=CC00' for all optionsЁ
+; юддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддддды
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 WORKSPACE_SCREEN:						;AN000;
 	INIT_PQUEUE		PAN_WORKSPACE			;AN000; initialize queue
@@ -162,10 +162,10 @@ WORKSPACE_SCREEN:						;AN000;
 	.ENDIF							;AN000;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-;  О©╫CTY_KYBD_SCREEN			О©╫
-;  О©╫					О©╫
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+;  здддддддддддддддддддддддддддддддддддд©
+;  ЁCTY_KYBD_SCREEN			Ё
+;  Ё					Ё
+;  юдддддддддддддддддддддддддддддддддддды
 ;
 ;  The COUNTRY and KEYBOARD support screen is always presented.
 ;  The screen allows the user to choose the pre-defined country and
@@ -235,10 +235,10 @@ CTY_KYBD_SCREEN:						;AN000;
 	.ENDIF							;AN000;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-;  О©╫COUNTRY_SCREEN			О©╫
-;  О©╫					О©╫
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+;  здддддддддддддддддддддддддддддддддддд©
+;  ЁCOUNTRY_SCREEN			Ё
+;  Ё					Ё
+;  юдддддддддддддддддддддддддддддддддддды
 ;
 ;  The COUNTRY CODE screen is presented if the user selected to define
 ;  country specific support (CTY_KYBD_SCREEN).
@@ -328,10 +328,10 @@ COUNTRY_SCREEN: 						;AN000;
 	.ENDIF							;AN000;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-;  О©╫KEYBOARD_SCREEN			О©╫
-;  О©╫					О©╫
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+;  здддддддддддддддддддддддддддддддддддд©
+;  ЁKEYBOARD_SCREEN			Ё
+;  Ё					Ё
+;  юдддддддддддддддддддддддддддддддддддды
 ;  The KEYBOARD CODE screen is presented if the user had selected to
 ;  define country specific support and the country code selected has a valid
 ;  keyboard code association.
@@ -405,10 +405,10 @@ KEYBOARD_SCREEN:						;AN000;
 	.ENDIF							;AN000;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-;  О©╫ALT_KYB_SCREEN			О©╫
-;  О©╫					О©╫
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+;  здддддддддддддддддддддддддддддддддддд©
+;  ЁALT_KYB_SCREEN			Ё
+;  Ё					Ё
+;  юдддддддддддддддддддддддддддддддддддды
 ;
 ;  The ALTERNATE KEYBOARD CODE screen is presented if the selected keyboard
 ;  has different keyboard layouts.
@@ -472,13 +472,13 @@ ALT_KYB_SCREEN: 						;AN000;
 	.ENDIF							;AN000;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;   О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫
-;  О©╫ LOAD_KEYBOARD			 О©╫
+;   Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё
+;  Ё LOAD_KEYBOARD			 Ё
 ;
-;  О©╫	This will execute the keyboard	 О©╫
+;  Ё	This will execute the keyboard	 Ё
 ;	program to load the requested
-;  О©╫	keyboard routine.		 О©╫
-;   О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫ О©╫
+;  Ё	keyboard routine.		 Ё
+;   Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё Ё
 ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 LOAD_KEYBOARD:							;AN000;
@@ -540,10 +540,10 @@ LOAD_KEYBOARD:							;AN000;
 								;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫д©
-;  О©╫DEST_DRIVE_SCREEN			О©╫
-;  О©╫					О©╫
-;  О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫
+;  здддддддддддддддддддддддддддддддддддд©
+;  ЁDEST_DRIVE_SCREEN			Ё
+;  Ё					Ё
+;  юдддддддддддддддддддддддддддддддддддды
 ;
 ;  The DESTINATION DRIVE screen is presented when there is an option for
 ;  the destination drive. Possible options are:
