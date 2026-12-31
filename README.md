@@ -9,11 +9,12 @@ The MS-DOS v1.25 and v2.0 files [were originally shared at the Computer History 
 
 # Building MS-DOS v4.0
 
-This fork builds the v4.0 sources with their original tools, inside DOSBox. On Linux, with `dosbox`, `qemu-system-i386` and `mtools` installed:
+This fork builds the v4.0 sources with their original tools, inside DOSBox. On Linux, with `dosbox`, `qemu-system-i386`, `mtools` and Python 3 installed:
 
 ```bash
 scripts/build-v4.sh        # binaries in build/v4.0/bin
 scripts/boot-test-v4.sh    # boots them in QEMU, leaves build/v4.0/msdos400.img
+scripts/install-test-v4.py # installs them on a virtual hard disk with SELECT
 ```
 
 # License

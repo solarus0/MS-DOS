@@ -32,6 +32,8 @@ jobs:
         run: scripts/build-v4.sh
       - name: Boot test
         run: scripts/boot-test-v4.sh
+      - name: Installation test (SELECT, hard disk)
+        run: scripts/install-test-v4.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
