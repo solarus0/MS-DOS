@@ -31,8 +31,15 @@ mattrib -i "$img" +s +h +r ::IO.SYS ::MSDOS.SYS
 
 # The test disk is a copy, so that the published image has no AUTOEXEC.BAT.
 cp "$img" "$work/test.img"
+# Regression tests for FC, which used to overrun its file name buffers: too many
+# files, and a name longer than 80 characters.
+many=$(printf ' f%.0s' {1..55})
+long=$(printf 'LONGNAME\\%.0s' {1..11})END.TXT
 printf '%s\r\n' '@echo off' 'ver > com1' 'mem > com1' 'chkdsk > com1' \
-    'fc /b mem.exe mem.exe > com1' 'echo BOOT-TEST-DONE > com1' > "$work/autoexec.bat"
+    'fc /b mem.exe mem.exe > com1' \
+    "fc$many > com1" \
+    "fc $long mem.exe > com1" \
+    'echo BOOT-TEST-DONE > com1' > "$work/autoexec.bat"
 mcopy -i "$work/test.img" "$work/autoexec.bat" ::AUTOEXEC.BAT
 
 touch "$work/serial"
@@ -46,7 +53,8 @@ done
 tr -d '\r' < "$work/serial"
 
 for expected in 'MS-DOS Version 4.00' 'bytes total memory' 'bytes available on disk' \
-                'no differences encountered' 'BOOT-TEST-DONE'; do
+                'no differences encountered' 'usage: fc' "cannot open $long - " \
+                'BOOT-TEST-DONE'; do
     grep -aqF "$expected" "$work/serial" || { echo "BOOT TEST FAILED: '$expected' not seen" >&2; exit 1; }
 done
 echo "OK: MS-DOS 4.00 boots ($img)"
