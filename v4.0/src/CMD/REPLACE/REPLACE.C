@@ -402,7 +402,7 @@ char *argv[] ;
 /************************ BEGIN ***********************************************/
 
   load_msg() ;                                                                 /* ;AN000;M Point to msgs & chk DOS ver */
-  for (index = 1; index <= argc; index++)                                      /* ;AN000;P Form string for parser */
+  for (index = 1; index < argc; index++)                                      /* ;AN000;P Form string for parser */
   {                                                                            /* ;AN000;P */
     strcat(source,argv[index]) ;                                               /* ;AN000;P Add the argument */
     strcat(source," ") ;                                                       /* ;AN000;P Separate with a space */

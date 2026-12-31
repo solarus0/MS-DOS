@@ -212,7 +212,7 @@ char *v[] ;
 
   load_msg() ;                                                                 /* ;AN000;M Point to msgs & chk DOS ver */
 
-  for (index = 1; index <= c; index++)                                         /* ;AN000;P Loop through end of cmd line */
+  for (index = 1; index < c; index++)                                         /* ;AN000;P Loop through end of cmd line */
   {                                                                            /* ;AN000;P */
     strcat(source,v[index]) ;                                                  /* ;AN000;P Add the argument */
     strcat(source," ") ;                                                       /* ;AN000;P Separate with a space */
