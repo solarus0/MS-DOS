@@ -1,0 +1,39 @@
+name: Build MS-DOS 4.0
+
+on:
+  push:
+    paths:
+      - 'v4.0/src/**'
+      - 'scripts/**'
+      - '.gitattributes'
+      - '.github/workflows/build-v4.yml'
+  pull_request:
+    paths:
+      - 'v4.0/src/**'
+      - 'scripts/**'
+      - '.gitattributes'
+      - '.github/workflows/build-v4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install DOSBox, QEMU and mtools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dosbox qemu-system-x86 mtools
+      - name: Build
+        run: scripts/build-v4.sh
+      - name: Boot test
+        run: scripts/boot-test-v4.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: msdos-4.0
+          path: build/v4.0
